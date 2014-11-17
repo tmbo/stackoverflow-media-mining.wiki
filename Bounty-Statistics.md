@@ -5,6 +5,17 @@
 
 ## Queries
 
+### Number of bounties per BountyAmount
+http://data.stackexchange.com/stackoverflow/query/245270/distribution-of-bounty-amount
+
+```SQL
+SELECT BountyAmount, COUNT(*) bounties
+         FROM Votes
+         WHERE BountyAmount IS NOT NULL AND VoteTypeId = 8 -- BountyStart
+         GROUP BY BountyAmount
+ORDER BY BountyAmount
+```
+
 ### Distribution of bounties over tags
 http://data.stackexchange.com/stackoverflow/query/245271/distribution-of-bounties-over-tags
 
@@ -26,4 +37,46 @@ FROM
 WHERE BountyAmount IS NOT NULL AND VoteTypeId = 8 -- BountyStart 
 GROUP BY TagName
 ORDER BY nrOfBounties DESC
+```
+
+### Questions with multiple bounties
+http://data.stackexchange.com/stackoverflow/query/245274/questions-that-received-a-lot-of-bounty
+
+```SQL
+-- Shows all questions that received more than one bounty
+
+SELECT PostId, bounties, amount 
+FROM (
+  SELECT PostId, 
+         COUNT(BountyAmount) bounties, 
+         SUM(BountyAmount) amount 
+  FROM Votes
+  WHERE BountyAmount IS NOT NULL AND VoteTypeId = 8 -- BountyStart
+  GROUP BY PostId
+) AS B
+WHERE bounties > 1
+ORDER BY amount DESC
+```
+
+### Subscribers for a tag
+
+http://data.stackexchange.com/stackoverflow/query/245282/subscribers-for-a-tag
+
+```SQL
+-- Shows how many users have answered on a certain tag in the last xxx days
+
+SELECT TagName, Count(Id) numUsers FROM
+(SELECT t.TagName, u.Id, MIN(DATEDIFF(DAY, answer.CreationDate, GETDATE())) AS DayDiff FROM Users u
+      INNER JOIN Posts answer 
+        ON u.Id = answer.OwnerUserId
+      INNER JOIN Posts question
+        ON answer.ParentId = question.Id
+      INNER JOIN PostTags m
+        ON question.Id = m.PostId
+      INNER JOIN Tags t
+        ON m.TagId = t.Id
+   GROUP BY t.TagName, u.Id) AS X
+WHERE DayDiff <= ##MaxDayDiff:int?30##
+GROUP BY TagName
+ORDER BY numUsers DESC
 ```

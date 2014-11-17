@@ -1,7 +1,7 @@
 ## Goal
-- Predict the time of answer after a bounty was set
+Predict the time of answer after a bounty was set
 
-1. Bounty statistics:
+## 1. Bounty statistics:
 - collect all bounty Q + A
 - Calculate data:
   - avg. bounty height / distribution
@@ -10,7 +10,7 @@
   - development of # bounties with # of questions
   - distribution over tags
 
-2. Statistical comparison
+## 2. Statistical comparison
 - Random sample of non-bounty questions
 - Compare + significance test on features, e.g.
   - % of accepted answers
@@ -25,16 +25,15 @@
     - #up-votes - #down-votes (Want a good answer, ask a good question first)
   - "score" of answers
 
-2.1 Bounty Feature analysis
+### 2.1 Bounty Feature analysis
 - Boolean has Bounty?
 - Amount of Bounty
 - Creator of Bounty
   - Questioneer ?
   - Feature of bounty creator
 - Number of answers at the time of bounty creation
-- 
 
-3. Bounty prediction
+## 3. Bounty prediction
 - Pre: given question and answers and bounty date
 - Pred: If the question gets answered in a specific time frame t
 - Roadmap:

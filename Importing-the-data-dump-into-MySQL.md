@@ -26,14 +26,16 @@ ruby ./unescape.rb
 
 ### MySQL CLI
 Just some useful commands when working with MySQL.
-```
-mysql -u root
 
-// in REPL
+```sql
 SHOW DATABASES;
-USER {database};
+
+USE {database};
+
+DROP {database};
+
 SHOW TABLES;
 ```
-
+A good summary can be found [here](https://www.digitalocean.com/community/tutorials/a-basic-mysql-tutorial).
 ### Cleaning the data 
 TODO

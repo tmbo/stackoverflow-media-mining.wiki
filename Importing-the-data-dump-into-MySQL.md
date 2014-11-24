@@ -19,7 +19,7 @@ brew cask install sequel-pro
   ```bash
   cd {PATH/TO/XML/DATA/DUMP}
   curl https://gist.githubusercontent.com/hotzenklotz/20c423b1d8f227ddc6df/raw/759555e95a0b8182eecbeee626a0ed8bf8353787/stackoverflow.sql > stackoverflow.sql
-  msyql -u root -h 127.0.0.1 < stackoverflow.sql
+  mysql -u root -h 127.0.0.1 < stackoverflow.sql
   ```
 
 3. Run Ruby script from link above to unescape some XML strings.

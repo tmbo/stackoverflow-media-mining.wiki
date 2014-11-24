@@ -16,9 +16,14 @@ brew cask install sequel-pro
 
 1. Login to 127.0.0.1 (not `localhost`) with the default user `root` (no password)
 2. Create DB `stackoverflow`
-
-There is a great SQL script here to set up the DB Schema. The link also includes a ruby importer:
-https://gist.github.com/gousiosg/7600626
+3. Set up DB Schema and import SQL with this script: https://gist.github.com/gousiosg/7600626
+```bash
+msyql
+```
+4. Run Ruby script from link above to unescape some XML strings.
+```bash
+ruby ./unescape.rb
+```
 
 ### Cleaning the data 
 TODO

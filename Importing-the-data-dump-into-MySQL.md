@@ -1,6 +1,3 @@
-## Importing the data dump into MySQL
-
-
 ### Creating the DB schema & importing
 There is a great SQL script here to set up the DB Schema. The link also includes a ruby importer:
 https://gist.github.com/gousiosg/7600626
@@ -9,6 +6,9 @@ https://gist.github.com/gousiosg/7600626
 
 ```bash
 brew install mysql
+
+// staring MySQL
+mysql.server start
 ```
 
 GUI Tool [SequelPro](http://www.sequelpro.com/)

@@ -21,6 +21,7 @@ cd {PATH/TO/XML/DATA/DUMP}
 curl https://gist.githubusercontent.com/gousiosg/7600626/raw/759555e95a0b8182eecbeee626a0ed8bf8353787/stackoverflow.sql > stackoverflow.sql
 msyql -u root -h 127.0.0.1 < stackoverflow.sql
 ```
+
 3. Run Ruby script from link above to unescape some XML strings.
 ```bash
 cd {PATH/TO/XML/DATA/DUMP}

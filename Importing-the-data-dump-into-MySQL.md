@@ -3,7 +3,7 @@
 ```bash
 brew install mysql
 
-// staring MySQL
+// starting MySQL
 mysql.server start
 ```
 

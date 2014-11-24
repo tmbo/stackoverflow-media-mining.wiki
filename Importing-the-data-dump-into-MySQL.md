@@ -37,7 +37,7 @@ SHOW DATABASES;
 
 USE {database};
 
-DROP {database};
+DROP DATABASE {database};
 
 SHOW TABLES;
 ```

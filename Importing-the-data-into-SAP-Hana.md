@@ -1,0 +1,19 @@
+A small script to import the StackOverflow XML data into SAP HANA. The XML is streamed and piped into the Hana.
+Reads are done in batches of 50.000 items and the batch uploaded to the DB. 40 million datasets take about 1.5h
+
+### Requirements
+
+1. NodeJS & npm
+2. Run `npm install` in the scripts home directory
+
+### Import
+
+You have to run the script manually for every table that you want to import.
+
+1. Create the table on HANA. See 
+2. Open the script with a text editor and configure it:
+  1. Change login credentials for the DB at the top of the script
+  2. Change DATA_DIR at the top of the script
+  3. Select the right dataset at the very bottom of the script
+3. Run it with `node importXML`
+4. Wait and get some Coffee

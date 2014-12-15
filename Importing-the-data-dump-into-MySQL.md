@@ -44,5 +44,3 @@ DROP DATABASE {database};
 SHOW TABLES;
 ```
 A good summary can be found [here](https://www.digitalocean.com/community/tutorials/a-basic-mysql-tutorial).
-### Cleaning the data 
-TODO

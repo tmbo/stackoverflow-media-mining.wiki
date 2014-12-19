@@ -1,4 +1,4 @@
-### Find amount of answers before a bounty and how often this is the case:
+### Find amount of answers before a bounty is placed and how many time this is the case:
 ```SQL
 select AnswersBeforeBounty.AnswerCount, Count(*) from 
 (select Count(*) as AnswerCount from active_posts as AP, posts as ANS, start_bounties as SB Where

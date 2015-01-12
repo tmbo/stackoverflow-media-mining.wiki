@@ -28,7 +28,7 @@ brew cask install sequel-pro
   ```bash
   cd {PATH/TO/XML/DATA/DUMP}
   curl https://gist.githubusercontent.com/hotzenklotz/20c423b1d8f227ddc6df/raw/ea055978b7b7a449eed496a28bbdf4fd79e653c7/unespace.rb > unescape.rb
-  ruby ./unescape.rb
+  ruby ./unescape.rb <host> <user> <password> <DB Name> <table> <field>
 ```
 
 ### MySQL CLI
